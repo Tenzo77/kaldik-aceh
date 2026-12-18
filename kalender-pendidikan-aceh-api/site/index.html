@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Kalender Pendidikan Aceh</title>
+<style>
+  :root {
+    --bg: #f7f5f0; --surface: #ffffff; --ink: #1d2433; --muted: #5d6678; --line: #d9d5ca;
+    --accent: #0f3d6e; --libur: #b3261e; --ok: #1d6b3c; --code: #eeebe2;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14181f; --surface: #1c222c; --ink: #e8eaee; --muted: #9aa3b2; --line: #333c4b;
+            --accent: #7fb2e8; --libur: #ff8a80; --ok: #6fcf97; --code: #252c38; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.15rem; margin: 2.5rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  p { margin: .5rem 0; max-width: 42rem; }
+  .muted { color: var(--muted); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; }
+  code { background: var(--code); padding: .1rem .35rem; border-radius: 3px; }
+  pre { background: var(--code); padding: .9rem 1rem; border-radius: 4px; overflow-x: auto; margin: .75rem 0; }
+  pre code { background: none; padding: 0; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  .tester { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-bottom: .75rem; }
+  label { display: inline-flex; gap: .4rem; align-items: center; }
+  input[type=date] { font: inherit; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 3px;
+                     background: var(--bg); color: var(--ink); }
+  button { font: inherit; padding: .4rem .9rem; border-radius: 3px; border: 1px solid var(--accent);
+           background: var(--accent); color: var(--bg); cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #hasil-ringkas { font-weight: 600; margin: .5rem 0; }
+  #hasil-ringkas.masuk { color: var(--ok); } #hasil-ringkas.libur { color: var(--libur); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>API Kalender Pendidikan Aceh</h1>
+  <p>Data JSON statis kalender pendidikan Sekolah/Madrasah Provinsi Aceh, bersumber dari Keputusan Bersama Kepala Dinas Pendidikan Aceh dan Kakanwil Kemenag Aceh Nomor 100.3/800/2026 dan 210 Tahun 2026. Dipakai oleh aplikasi presensi untuk mengetahui hari masuk, libur, dan jadwal asesmen. Gratis, tanpa kunci API, dan bisa dipanggil dari website lain (CORS terbuka).</p>
+  <p class="muted">Ini bukan dokumen resmi. Untuk keputusan administratif, rujuk SK asli.</p>
+
+  <h2>Coba sekarang</h2>
+  <div class="tester">
+    <div class="row">
+      <label>Tanggal <input type="date" id="tgl" min="2026-07-13" max="2027-07-11"></label>
+      <label><input type="radio" name="hs" value="6" checked> 6 hari sekolah</label>
+      <label><input type="radio" name="hs" value="5"> 5 hari sekolah</label>
+      <button id="cek" type="button">Cek tanggal</button>
+    </div>
+    <div id="hasil-ringkas" aria-live="polite">Pilih tanggal antara 13 Juli 2026 dan 11 Juli 2027.</div>
+    <pre><code id="hasil-json">{}</code></pre>
+  </div>
+
+  <h2>Alamat dasar</h2>
+  <p>Semua endpoint berada di bawah folder <code>api/v1/</code> pada situs ini:</p>
+  <pre><code id="base-url"></code></pre>
+
+  <h2>Endpoint</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Path</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.json</code></td><td>Daftar tahun ajaran yang tersedia dan penunjuk ke yang terbaru.</td></tr>
+      <tr><td><code>2026-2027/kalender.json</code></td><td>Semua data: periode, semester, libur, acara, catatan sumber, ringkasan.</td></tr>
+      <tr><td><code>2026-2027/semester.json</code></td><td>Awal dan akhir tahun pelajaran dan tiap semester.</td></tr>
+      <tr><td><code>2026-2027/libur.json</code></td><td>Libur umum, cuti bersama, libur semester, libur Ramadan.</td></tr>
+      <tr><td><code>2026-2027/acara.json</code></td><td>MPLS, asesmen, TKA, rapor, SPMB, hari peringatan.</td></tr>
+      <tr><td><code>2026-2027/hari.json</code></td><td>Status setiap tanggal (364 hari). Cocok di-cache sekali oleh aplikasi presensi.</td></tr>
+      <tr><td><code>2026-2027/bulan/2026-07.json</code></td><td>Status tiap tanggal dalam satu bulan.</td></tr>
+      <tr><td><code>2026-2027/tanggal/2026-07-13.json</code></td><td>Status satu tanggal. Mengembalikan 404 jika di luar cakupan.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Arti kolom status</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Kolom</th><th>Arti</th></tr></thead>
+    <tbody>
+      <tr><td><code>status</code></td><td><code>hari_masuk</code>, <code>libur_minggu</code>, <code>libur_umum</code>, <code>cuti_bersama</code>, <code>libur_semester</code>, <code>libur_ramadan</code></td></tr>
+      <tr><td><code>masuk_6_hari</code></td><td><code>true</code> jika sekolah masuk dengan pola Senin-Sabtu (sesuai SK).</td></tr>
+      <tr><td><code>masuk_5_hari</code></td><td><code>true</code> jika sekolah masuk dengan pola Senin-Jumat.</td></tr>
+      <tr><td><code>libur</code>, <code>acara</code></td><td>Rincian libur dan kegiatan pada tanggal itu. <code>perkiraan: true</code> berarti tanggal masih bisa berubah.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Pakai di website lain</h2>
+  <pre><code>&lt;script src="https://USERNAME.github.io/REPO/kalender-aceh.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const kal = new KalenderAceh({ hariSekolah: 6 });
+  kal.muat().then(() =&gt; {
+    const hariIni = kal.hariIni();
+    if (kal.apakahHariMasuk(new Date())) { /* buka presensi */ }
+    else { console.log(hariIni.status, hariIni.libur); }
+  });
+&lt;/script&gt;</code></pre>
+  <p>Tanpa pustaka, cukup <code>fetch(BASE + "2026-2027/tanggal/2026-07-13.json")</code>. Contoh PHP dan Python ada di README repositori.</p>
+</main>
+
+<script src="kalender-aceh.js"></script>
+<script>
+  var base = new URL("api/v1/", location.href).href;
+  document.getElementById("base-url").textContent = base;
+  var inputTgl = document.getElementById("tgl");
+  var hariIni = KalenderAceh.tanggalWIB();
+  inputTgl.value = (hariIni >= "2026-07-13" && hariIni <= "2027-07-11") ? hariIni : "2026-07-13";
+
+  function cek() {
+    var hs = document.querySelector("input[name=hs]:checked").value === "5" ? 5 : 6;
+    var kal = new KalenderAceh({ baseUrl: base, hariSekolah: hs });
+    var ringkas = document.getElementById("hasil-ringkas");
+    kal.muat().then(function () {
+      var h = kal.hari(inputTgl.value);
+      if (!h) { ringkas.className = ""; ringkas.textContent = "Tanggal di luar cakupan kalender."; document.getElementById("hasil-json").textContent = "null"; return; }
+      var masuk = kal.apakahHariMasuk(inputTgl.value);
+      var ket = h.libur.map(function (l) { return l.nama; }).join("; ");
+      ringkas.className = masuk ? "masuk" : "libur";
+      ringkas.textContent = h.hari + ", " + h.tanggal + ": " + (masuk ? "hari masuk" : "tidak masuk (" + (ket || h.status.replace(/_/g, " ")) + ")");
+      document.getElementById("hasil-json").textContent = JSON.stringify(h, null, 2);
+    }).catch(function (e) { ringkas.className = "libur"; ringkas.textContent = e.message; });
+  }
+  document.getElementById("cek").addEventListener("click", cek);
+  cek();
+</script>
+</body>
+</html>
