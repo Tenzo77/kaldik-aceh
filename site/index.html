@@ -96,22 +96,22 @@
   </div>
 
   <h2>Pakai di website lain</h2>
-  <pre><code>&lt;script src="https://USERNAME.github.io/REPO/kalender-aceh.js"&gt;&lt;/script&gt;
-&lt;script&gt;
-  const kal = new KalenderAceh({ hariSekolah: 6 });
-  kal.muat().then(() =&gt; {
-    const hariIni = kal.hariIni();
-    if (kal.apakahHariMasuk(new Date())) { /* buka presensi */ }
-    else { console.log(hariIni.status, hariIni.libur); }
-  });
-&lt;/script&gt;</code></pre>
-  <p>Tanpa pustaka, cukup <code>fetch(BASE + "2026-2027/tanggal/2026-07-13.json")</code>. Contoh PHP dan Python ada di README repositori.</p>
+  <pre><code id="contoh"></code></pre>
+  <p>Tanpa pustaka, cukup <code>fetch(BASE + "2026-2027/tanggal/2026-07-13.json")</code>. Contoh curl, PHP, dan Python ada di README repositori.</p>
 </main>
 
 <script src="kalender-aceh.js"></script>
 <script>
   var base = new URL("api/v1/", location.href).href;
   document.getElementById("base-url").textContent = base;
+  var situs = new URL(".", location.href).href;
+  document.getElementById("contoh").textContent =
+    '<script src="' + situs + 'kalender-aceh.js"><\/script>\n<script>\n' +
+    '  const kal = new KalenderAceh({ hariSekolah: 6 });\n' +
+    '  kal.muat().then(() => {\n' +
+    '    if (kal.apakahHariMasuk(new Date())) { /* buka presensi */ }\n' +
+    '    else { console.log(kal.hariIni().status); }\n' +
+    '  });\n<\/script>';
   var inputTgl = document.getElementById("tgl");
   var hariIni = KalenderAceh.tanggalWIB();
   inputTgl.value = (hariIni >= "2026-07-13" && hariIni <= "2027-07-11") ? hariIni : "2026-07-13";

@@ -1,0 +1,23 @@
+{
+  "nama": "API Kalender Pendidikan Aceh",
+  "versi": "v1",
+  "dibuat": "2026-12-18T14:41:49+00:00",
+  "terbaru": "2026-2027",
+  "tahun_ajaran": [
+    {
+      "id": "2026-2027",
+      "label": "2026/2027",
+      "wilayah": "Provinsi Aceh",
+      "mulai": "2026-07-13",
+      "selesai": "2027-06-19",
+      "kalender": "2026-2027/kalender.json",
+      "semester": "2026-2027/semester.json",
+      "libur": "2026-2027/libur.json",
+      "acara": "2026-2027/acara.json",
+      "hari": "2026-2027/hari.json",
+      "bulan": "2026-2027/bulan/{YYYY-MM}.json",
+      "tanggal": "2026-2027/tanggal/{YYYY-MM-DD}.json"
+    }
+  ],
+  "catatan": "Path pada daftar ini relatif terhadap folder api/v1/. Data ini bukan dokumen resmi; rujukan utama tetap SK asli."
+}

@@ -2,7 +2,7 @@
 """Bangun API statis (JSON) dari data/kalender-*.json ke folder dist/.
 
 Jalankan:  python scripts/build.py
-Hasil:     dist/api/v1/...  dan  dist/index.html + dist/kalender-aceh.js
+Hasil:     docs/api/v1/...  dan  docs/index.html + docs/kalender-aceh.js
 """
 import json
 import shutil
@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SITE = ROOT / "site"
-DIST = ROOT / "dist"
+DIST = ROOT / "docs"
 API = DIST / "api" / "v1"
 
 NAMA_HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]

@@ -1,0 +1,25 @@
+{
+  "tahun_ajaran": "2026/2027",
+  "tahun_pelajaran": {
+    "mulai": "2026-07-13",
+    "selesai": "2027-06-19"
+  },
+  "semester": [
+    {
+      "kode": 1,
+      "nama": "Semester I (Ganjil)",
+      "mulai": "2026-07-13",
+      "selesai": "2026-12-19",
+      "hari_efektif_sk": 132,
+      "minggu_efektif_sk": 22
+    },
+    {
+      "kode": 2,
+      "nama": "Semester II (Genap)",
+      "mulai": "2027-01-06",
+      "selesai": "2027-06-19",
+      "hari_efektif_sk": 109,
+      "minggu_efektif_sk": 20
+    }
+  ]
+}

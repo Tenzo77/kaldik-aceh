@@ -1,0 +1,148 @@
+{
+  "tahun_ajaran": "2026/2027",
+  "libur": [
+    {
+      "id": "hut-ri-81",
+      "jenis": "libur_umum",
+      "nama": "Proklamasi Kemerdekaan RI (HUT RI ke-81)",
+      "mulai": "2026-08-17"
+    },
+    {
+      "id": "maulid-nabi-2026",
+      "jenis": "libur_umum",
+      "nama": "Maulid Nabi Muhammad SAW 1448 H",
+      "mulai": "2026-08-25",
+      "catatan": "Pasal 14 SK menyebut 25 Agustus 2026; lampiran menyebut Maulid Nabi Besar pada 5 September 2026."
+    },
+    {
+      "id": "natal-2026",
+      "jenis": "libur_umum",
+      "nama": "Hari Raya Natal dan cuti bersama",
+      "mulai": "2026-12-24",
+      "selesai": "2026-12-26"
+    },
+    {
+      "id": "libur-semester-1",
+      "jenis": "libur_semester",
+      "nama": "Libur Semester I (Ganjil)",
+      "mulai": "2026-12-21",
+      "selesai": "2027-01-05",
+      "catatan": "Pasal 12 menyebut s.d. 5 Januari 2027; lampiran menyebut s.d. 4 Januari 2027. Semester II dimulai 6 Januari 2027."
+    },
+    {
+      "id": "tahun-baru-2027",
+      "jenis": "libur_umum",
+      "nama": "Tahun Baru 2027",
+      "mulai": "2027-01-01"
+    },
+    {
+      "id": "isra-miraj-1448",
+      "jenis": "libur_umum",
+      "nama": "Isra' Mi'raj Nabi Muhammad SAW 1448 H",
+      "mulai": "2027-01-05",
+      "catatan": "Pasal 14 menyebut 3 Januari 2027; lampiran menyebut 5 Januari 2027. Tidak berdampak pada hari belajar (3 Jan hari Minggu, 5 Jan masuk libur semester)."
+    },
+    {
+      "id": "imlek-2578",
+      "jenis": "libur_umum",
+      "nama": "Tahun Baru Imlek 2578",
+      "mulai": "2027-02-06",
+      "catatan": "Pasal 14 menyebut 16 Februari 2027; lampiran menyebut 6 Februari 2027 (mengikuti kalender umum)."
+    },
+    {
+      "id": "libur-awal-ramadan",
+      "jenis": "libur_ramadan",
+      "nama": "Libur Awal Ramadan 1448 H",
+      "mulai": "2027-02-08",
+      "selesai": "2027-02-13",
+      "perkiraan": true
+    },
+    {
+      "id": "libur-akhir-ramadan",
+      "jenis": "libur_ramadan",
+      "nama": "Libur Akhir Ramadan 1448 H",
+      "mulai": "2027-03-01",
+      "selesai": "2027-03-08",
+      "perkiraan": true
+    },
+    {
+      "id": "nyepi-2027",
+      "jenis": "libur_umum",
+      "nama": "Hari Raya Nyepi (Tahun Baru Saka)",
+      "mulai": "2027-03-09"
+    },
+    {
+      "id": "idul-fitri-1448",
+      "jenis": "libur_umum",
+      "nama": "Hari Raya Idul Fitri 1 Syawal 1448 H",
+      "mulai": "2027-03-10",
+      "selesai": "2027-03-11",
+      "perkiraan": true
+    },
+    {
+      "id": "libur-sekitar-idul-fitri",
+      "jenis": "libur_ramadan",
+      "nama": "Libur sekitar Hari Raya Idul Fitri",
+      "mulai": "2027-03-12",
+      "selesai": "2027-03-13",
+      "perkiraan": true
+    },
+    {
+      "id": "wafat-isa-almasih",
+      "jenis": "libur_umum",
+      "nama": "Wafat Isa Al-Masih",
+      "mulai": "2027-03-26"
+    },
+    {
+      "id": "hari-buruh",
+      "jenis": "libur_umum",
+      "nama": "Hari Buruh Internasional",
+      "mulai": "2027-05-01"
+    },
+    {
+      "id": "kenaikan-isa-almasih",
+      "jenis": "libur_umum",
+      "nama": "Kenaikan Isa Almasih",
+      "mulai": "2027-05-06"
+    },
+    {
+      "id": "idul-adha-1448",
+      "jenis": "libur_umum",
+      "nama": "Hari Raya Idul Adha 1448 H",
+      "mulai": "2027-05-17"
+    },
+    {
+      "id": "cuti-bersama-idul-adha",
+      "jenis": "cuti_bersama",
+      "nama": "Cuti bersama Hari Raya Idul Adha 1448 H",
+      "mulai": "2027-05-18",
+      "selesai": "2027-05-19",
+      "catatan": "Bersumber dari lampiran kalender."
+    },
+    {
+      "id": "waisak-2027",
+      "jenis": "libur_umum",
+      "nama": "Hari Raya Waisak",
+      "mulai": "2027-05-20"
+    },
+    {
+      "id": "hari-lahir-pancasila",
+      "jenis": "libur_umum",
+      "nama": "Hari Lahir Pancasila",
+      "mulai": "2027-06-01"
+    },
+    {
+      "id": "tahun-baru-hijriah-1449",
+      "jenis": "libur_umum",
+      "nama": "Tahun Baru Hijriah 1449 H",
+      "mulai": "2027-06-06"
+    },
+    {
+      "id": "libur-semester-2",
+      "jenis": "libur_semester",
+      "nama": "Libur Semester II (Genap)",
+      "mulai": "2027-06-21",
+      "selesai": "2027-07-11"
+    }
+  ]
+}
